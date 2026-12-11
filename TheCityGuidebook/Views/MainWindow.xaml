@@ -12,6 +12,15 @@
         <DataTemplate DataType="{x:Type vm:HomeViewModel}">
             <views:HomeView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DictionaryViewModel}">
+            <views:DictionaryView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ArticlesViewModel}">
+            <views:ArticlesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MapViewModel}">
+            <views:MapView/>
+        </DataTemplate>
     </Window.Resources>
     <ContentControl Content="{Binding CurrentView}">
         

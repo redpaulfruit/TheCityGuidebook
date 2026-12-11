@@ -7,24 +7,19 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
              Background="White">
-    <Grid Margin="100" 
-      DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition/>
-            <ColumnDefinition/>
-            <ColumnDefinition/>
-        </Grid.ColumnDefinitions>
+    <Grid DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button  Height="100" Width="100" Command="{Binding NavigationCommand}" 
+                CommandParameter="Articles" 
+                Content="Articles"/>
 
-        <Button Command="{Binding NavigationCommand}" 
-            CommandParameter="Articles" 
-            Content="Articles"/>
+            <Button Width="100" Command="{Binding NavigationCommand}" 
+                CommandParameter="Dictionary" 
+                Content="Dictionary"/>
 
-        <Button Command="{Binding NavigationCommand}" 
-            CommandParameter="Dictionary" 
-            Content="Dictionary" Grid.Column="1"/>
-
-        <Button Command="{Binding NavigationCommand}" 
-            CommandParameter="Map" 
-            Content="Map" Grid.Column="2"/>
+            <Button Width="100" Command="{Binding NavigationCommand}" 
+                CommandParameter="Map" 
+                Content="Map"/>
+        </StackPanel>
     </Grid>
 </UserControl>
