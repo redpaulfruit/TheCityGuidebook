@@ -5,9 +5,152 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:TheCityGuidebook.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800"
+             d:DesignHeight="450" d:DesignWidth="900"
              Background="White">
-    <Grid>
-            
-    </Grid>
+    <UserControl.Resources>
+        <Style TargetType="Path">
+            <Setter Property="Stroke" Value="#80606060"/>
+            <Setter Property="StrokeThickness" Value="1.5"/>
+            <Setter Property="Fill" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Fill" Value="#80FF0000"/>
+                    <Setter Property="Stroke" Value="Red"/>
+                    <Setter Property="StrokeThickness" Value="3"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Viewbox>
+        <Grid>
+            <Image Source="/Resources/City_Map.png" Stretch="Fill" IsHitTestVisible="False" />
+            <Path HorizontalAlignment="Left" Height="235" Margin="262,123,0,0" Stretch="Fill" VerticalAlignment="Top" Width="238">
+                <Path.Data>
+                    <PathGeometry Figures="M323.44515,140.0862 C426.92626,123.81726 426.57131,123.90346 426.57131,123.90346 499.86406,189.2679 499.86406,189.2679 499.86406,189.2679 462.64014,200.15648 462.64014,200.75993 462.64014,200.75993 L447.73601,273.71086 443.45859,335.23286 436.77512,359.04507 345.21163,301.83256 262.80449,329.45462 277.84383,223.27285 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="285" Margin="248,299,0,0" Stretch="Fill" VerticalAlignment="Top" Width="189">
+                <Path.Data>
+                    <PathGeometry Figures="M262.33665,327.91243 L248.58809,416.05392 296.78408,534.2978 351.81102,580.77812 427.85631,511.14976 421.12754,423.04017 439.41241,356.03051 346.55969,299.42176 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="276" Margin="350,513,0,0" Stretch="Fill" VerticalAlignment="Top" Width="223">
+                <Path.Data>
+                    <PathGeometry Figures="M424.926,513.40498 L481.71004,557.06609 506.11955,647.5738 573.45611,694.29191 506.10897,789.10923 462.94239,771.02106 375.26026,674.05069 348.70897,583.64322 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="193" Margin="506,693,0,0" Stretch="Fill" VerticalAlignment="Top" Width="286">
+                <Path.Data>
+                    <PathGeometry Figures="M504.96242,788.84331 L572.21059,871.22145 703.97409,886.80454 782.43326,865.4384 789.6099,752.1321 720.46394,756.46697 608.57494,730.19665 570.61977,693.5703 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="165" Margin="783,700,0,0" Stretch="Fill" VerticalAlignment="Top" Width="177">
+                <Path.Data>
+                    <PathGeometry Figures="M783.57034,863.85438 L905.18592,856.09017 954.12777,811.0693 958.24877,703.63019 899.11392,729.09414 818.6924,710.71552 791.55263,753.53379 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="180" Margin="955,632,0,0" Stretch="Fill" VerticalAlignment="Top" Width="257">
+                <Path.Data>
+                    <PathGeometry Figures="M955.13333,810.41309 L1065.7321,810.87629 1152.5207,793.4236 1209.0074,699.60047 1209.5252,680.51216 1114.4451,691.36377 1025.2212,641.67625 1010.4834,680.20266 958.70167,706.55793 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="328" Margin="1025,358,0,0" Stretch="Fill" VerticalAlignment="Top" Width="214">
+                <Path.Data>
+                    <PathGeometry Figures="M1210.1752,673.23145 L1237.7855,556.18413 1238.1097,431.842 1184.9483,359.47506 1125.1616,407.31598 1045.689,415.07395 1047.4625,536.41665 1022.683,632.14808 1114.0805,684.56415 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="294" Margin="916,122,0,0" Stretch="Fill" VerticalAlignment="Top" Width="270">
+                <Path.Data>
+                    <PathGeometry Figures="M1185.0904,358.02496 L1147.4507,214.00493 1021.0573,143.44351 941.48022,122.68286 922.80746,132.65234 915.46344,244.0449 977.50938,270.04562 1017.3314,341.15573 1047.1602,377.01765 1047.3611,413.60792 1127.3565,405.40909 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="182" Margin="323,7,0,0" Stretch="Fill" VerticalAlignment="Top" Width="620">
+                <Path.Data>
+                    <PathGeometry Figures="M941.3564,122.46709 L915.2592,98.180827 849.07429,76.160302 785.60476,37.2778 671.97379,7.637023 516.11565,17.233464 418.89248,53.510245 329.78384,139.07307 430.66723,122.83844 503.07395,186.86252 592.27612,153.53775 692.96644,122.02409 777.42171,142.81251 838.53806,102.03012 923.60317,131.95486 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="133" Margin="698,420,0,0" Stretch="Fill" VerticalAlignment="Top" Width="140">
+                <Path.Data>
+                    <PathGeometry Figures="M698.3975,526.42346 L726.24896,458.08743 783.73363,419.83788 820.25587,432.50854 838.82983,463.73797 765.78153,551.37055 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="196" Margin="670,332,0,0" Stretch="Fill" VerticalAlignment="Top" Width="132">
+                <Path.Data>
+                    <PathGeometry Figures="M670.19356,455.86361 L697.64101,526.13716 725.53896,457.92101 782.14014,419.19041 787.07577,421.38791 799.57149,337.70906 790.60979,337.60678 752.13803,332.72832 687.48961,370.81523 682.1353,384.53973 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="129" Margin="788,337,0,0" Stretch="Fill" VerticalAlignment="Top" Width="145">
+                <Path.Data>
+                    <PathGeometry Figures="M847.61832,336.94702 L800.28022,336.94702 787.18508,421.35593 817.61583,432.70419 835.9981,464.95576 914.52239,465.12136 930.68192,434.92322 897.65819,366.2524 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="163" Margin="765,465,0,0" Stretch="Fill" VerticalAlignment="Top" Width="167">
+                <Path.Data>
+                    <PathGeometry Figures="M930.77993,484.61763 L927.80956,518.49013 911.86216,566.72467 823.62146,626.36974 761.89095,627.11382 738.99352,563.32993 727.99317,551.51234 815.7758,464.1394 912.43464,463.80129 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="167" Margin="587,481,0,0" Stretch="Fill" VerticalAlignment="Top" Width="207">
+                <Path.Data>
+                    <PathGeometry Figures="M790.29376,625.81582 L772.62746,564.37333 764.0247,552.23348 697.0276,527.55738 679.26166,482.25124 587.68601,549.56188 623.35708,601.34159 668.74063,629.92815 695.74713,646.24018 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="237" Margin="549,312,0,0" Stretch="Fill" VerticalAlignment="Top" Width="135">
+                <Path.Data>
+                    <PathGeometry Figures="M678.79476,481.21715 L586.62678,547.69367 562.1436,501.68001 549.06552,441.39291 560.82404,337.78428 569.97098,313.24701 681.72272,385.72518 669.345,456.6166 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="161" Margin="570,225,0,0" Stretch="Fill" VerticalAlignment="Top" Width="236">
+                <Path.Data>
+                    <PathGeometry Figures="M688.15524,369.722 L682.02885,383.93045 560.65645,312.31101 580.88514,268.93186 653.00012,240.94743 721.93569,226.3505 765.00422,230.28463 815.37293,240.29738 803.99771,336.90061 801.22295,336.93766 759.16714,332.1248 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="167" Margin="794,234,0,0" Stretch="Fill" VerticalAlignment="Top" Width="225">
+                <Path.Data>
+                    <PathGeometry Figures="M877.31307,234.12849 L805.09755,239.06356 794.99859,329.63525 848.8893,329.92784 898.97685,357.56976 915.14232,388.62609 1018.066,334.38811 978.22003,267.72261 915.98865,243.22055 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="228" Margin="915,342,0,0" Stretch="Fill" VerticalAlignment="Top" Width="136">
+                <Path.Data>
+                    <PathGeometry Figures="M1017.9244,341.82269 L1048.654,377.52564 1049.8487,537.54581 993.43534,569.88829 958.89728,562.09103 928.98233,519.5338 931.47423,485.81015 916.1524,465.45013 932.65834,434.94784 916.25523,399.58834 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="209" Margin="813,519,0,0" Stretch="Fill" VerticalAlignment="Top" Width="238">
+                <Path.Data>
+                    <PathGeometry Figures="M914.79436,567.27916 L928.21158,519.51424 958.04877,561.87762 992.34275,569.40794 1049.375,537.31301 1010.4303,674.43073 958.35438,702.48507 898.56021,728.24353 817.65572,708.67707 812.71463,627.26127 843.30325,626.9343 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="132" Margin="623,626,0,0" Stretch="Fill" VerticalAlignment="Top" Width="197">
+                <Path.Data>
+                    <PathGeometry Figures="M669.0106,629.20801 L696.6409,646.16164 792.68549,625.9003 815.17371,626.8929 820.02866,707.02679 792.33309,750.15175 722.52719,753.93885 622.26543,730.50829 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="233" Margin="481,501,0,0" Stretch="Fill" VerticalAlignment="Top" Width="190">
+                <Path.Data>
+                    <PathGeometry Figures="M562.21183,501.25328 L481.50416,557.35614 505.68702,646.36644 572.26763,692.04348 610.27984,728.10556 624.07985,731.13591 669.7476,629.48911 623.04831,600.55528 587.35862,548.11685 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="225" Margin="418,333,0,0" Stretch="Fill" VerticalAlignment="Top" Width="146">
+                <Path.Data>
+                    <PathGeometry Figures="M560.81163,337.18039 L441.99016,332.87692 435.75092,355.03162 417.5779,418.45618 424.45591,503.77235 481.28826,544.88932 562.51564,492.67207 548.56687,435.4318 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="185" Margin="443,154,0,0" Stretch="Fill" VerticalAlignment="Top" Width="214">
+                <Path.Data>
+                    <PathGeometry Figures="M570.41297,312.7103 L561.54141,337.00747 438.08319,332.3099 441.96676,272.00481 457.31149,199.83485 495.81279,189.0159 590.67109,155.62784 660.69888,240.51902 590.6131,269.12202 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="118" Margin="589,123,0,0" Stretch="Fill" VerticalAlignment="Top" Width="189">
+                <Path.Data>
+                    <PathGeometry Figures="M776.64175,144.48683 L757.93102,230.10231 718.3019,225.61109 654.25488,240.56668 586.40792,155.15624 688.89381,123.22577 z"/>
+                </Path.Data>
+            </Path>
+            <Path HorizontalAlignment="Left" Height="144" Margin="758,102,0,0" Stretch="Fill" VerticalAlignment="Top" Width="167">
+                <Path.Data>
+                    <PathGeometry Figures="M775.8083,144.32014 L837.2753,102.48451 923.40819,132.89705 915.78099,245.76822 877.14946,235.14285 804.49014,240.97556 758.05223,229.91352 z"/>
+                </Path.Data>
+            </Path>
+
+        </Grid>
+    </Viewbox>
 </UserControl>
