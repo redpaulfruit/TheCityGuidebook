@@ -30,16 +30,28 @@
         </DataTemplate>
     </UserControl.Resources>
     <DockPanel>
-        <ListBox ItemsSource="{Binding Articles}" SelectedItem="{Binding SelectedArticle}" Width="150" Background="LightGray" DockPanel.Dock="Right">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel>
-                        <TextBlock Text="{Binding Title}"/>
-                        <TextBlock Text="{Binding Category.Name}" FontSize="10" Margin="7,0,0,0"/>
-                    </StackPanel>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+        <DockPanel DockPanel.Dock="Right">
+            <Grid DockPanel.Dock="Bottom">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Button Content="🖉" Grid.Column="0" Height="20" ToolTip="Edit"/>
+                <Button Content="+" Grid.Column="1" Height="20" ToolTip="Add"/>
+                <Button Content="X" Grid.Column="2" Height="20" Command="{Binding DataContext.NavigationCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Home" ToolTip="Close"/>
+            </Grid>
+            <ListBox ItemsSource="{Binding Articles}" SelectedItem="{Binding SelectedArticle}" Width="150" Background="LightGray" DockPanel.Dock="Bottom">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}"/>
+                            <TextBlock Text="{Binding Category.Name}" FontSize="10" Margin="7,0,0,0"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
         <ContentControl Content="{Binding SelectedArticle}" DockPanel.Dock="Left"/>
     </DockPanel>
 </UserControl>

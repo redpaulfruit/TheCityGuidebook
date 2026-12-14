@@ -11,8 +11,14 @@ namespace TheCityGuidebook.ViewModels
         [ObservableProperty]
         public partial object? CurrentView {  get; set; }
 
+        private readonly ArticlesViewModel _articlesViewModel;
+        private readonly DictionaryViewModel _dictionaryViewModel;
+
         public MainViewModel()
         {
+            _articlesViewModel = new ArticlesViewModel();
+            _dictionaryViewModel = new DictionaryViewModel();
+
             CurrentView = new HomeViewModel();
         }
 
@@ -25,8 +31,8 @@ namespace TheCityGuidebook.ViewModels
             CurrentView = destination switch
             {
                 "Home" => new HomeViewModel(),
-                "Articles" => new ArticlesViewModel(),
-                "Dictionary" => new DictionaryViewModel(),
+                "Articles" => _articlesViewModel,
+                "Dictionary" => _dictionaryViewModel,
                 "Map" => new MapViewModel(),
                 _ => CurrentView
             };

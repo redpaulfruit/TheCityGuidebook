@@ -7,8 +7,30 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
              Background="White">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+    </UserControl.Resources>
     <DockPanel>
-        <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" DockPanel.Dock="Top" Height="20" Background="LightGray"/>
+        <DockPanel DockPanel.Dock="Top">
+            <Button Content="X" DockPanel.Dock="Right" Width="20" Height="20" Command="{Binding DataContext.NavigationCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Home" ToolTip="Close"/>
+            <Button Content="+" DockPanel.Dock="Right" Width="20" Height="20" Command="{Binding ShowAddTermFormCommand}" ToolTip="Add"/>
+            <Button Content="🖉" DockPanel.Dock="Right" Width="20" Height="20" ToolTip="Edit"/>
+            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" DockPanel.Dock="Top" Height="20" Background="LightGray"/>
+        </DockPanel>
+
+        <Border DockPanel.Dock="Top" Margin="0,8,0,8" Padding="10" BorderBrush="Gray" BorderThickness="1" Visibility="{Binding IsAddFormVisible, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+                <TextBlock Text="Term name:"/>
+                <TextBox Text="{Binding NewTermName, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Description:"/>
+                <TextBox Text="{Binding NewTermDefinition, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" VerticalScrollBarVisibility="Auto"/>
+                <TextBlock Text="{Binding ValidationMessage}"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+                    <Button Content="Save" Command="{Binding SaveNewTermCommand}" Margin="0,0,5,0"/>
+                    <Button Content="Cancel" Command="{Binding CancelAddTermCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding FilteredTerms}">
                 <ItemsControl.ItemTemplate>

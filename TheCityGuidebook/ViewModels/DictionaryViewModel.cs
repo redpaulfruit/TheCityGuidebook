@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,6 +15,15 @@ namespace TheCityGuidebook.ViewModels
         [ObservableProperty]
         public partial string? SearchText {  get; set; }
 
+        [ObservableProperty]
+        public partial bool IsAddFormVisible { get; set; }
+        [ObservableProperty]
+        public partial string NewTermName { get; set; } ="";
+        [ObservableProperty]
+        public partial string NewTermDefinition { get; set; } = "";
+        [ObservableProperty]
+        public partial string ValidationMessage { get; set; } ="";
+
         public ObservableCollection<Term> Terms { get; } = new();
 
         public ICollectionView FilteredTerms { get; }
@@ -23,7 +33,6 @@ namespace TheCityGuidebook.ViewModels
             FilteredTerms = CollectionViewSource.GetDefaultView(Terms);
             FilteredTerms.Filter = FilterTerms;
 
-            LoadTestData();
         }
 
         private bool FilterTerms(object obj)
@@ -41,21 +50,40 @@ namespace TheCityGuidebook.ViewModels
             FilteredTerms.Refresh();
         }
 
-        private void LoadTestData()
+        [RelayCommand]
+        private void ShowAddTermForm()
         {
-            Terms.Add(new Term
+            NewTermName = "";
+            NewTermDefinition = "";
+            IsAddFormVisible = true;
+        }
+
+        [RelayCommand]
+        private void CancelAddTerm()
+        {
+            IsAddFormVisible = false;
+            ValidationMessage = "";
+        }
+
+        [RelayCommand]
+        private void SaveNewTerm()
+        {
+            var name = NewTermName.Trim();
+            var definition = NewTermDefinition.Trim();
+            if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(definition))
             {
-                Id = 1,
-                Name = "Test1",
-                Definition = "First Test Description"
-            });
+                ValidationMessage = "Both name and definition are required.";
+                return;
+            }
 
             Terms.Add(new Term
             {
-                Id = 2,
-                Name = "Test2",
-                Definition = "Second Test Description"
+                Id = Terms.Count == 0 ? 1 : Terms.Max(t => t.Id) + 1,
+                Name = name,
+                Definition = definition
             });
+            IsAddFormVisible = false;
+            ValidationMessage = "";
         }
     }
 }
