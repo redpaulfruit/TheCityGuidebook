@@ -5,7 +5,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text;
+using System.Windows;
 using System.Windows.Data;
+using System.Windows.Input;
 using TheCityGuidebook.Models;
 
 namespace TheCityGuidebook.ViewModels
@@ -24,9 +26,11 @@ namespace TheCityGuidebook.ViewModels
         [ObservableProperty]
         public partial string ValidationMessage { get; set; } ="";
 
+        private Term? _editingTerm;
+
         public ObservableCollection<Term> Terms { get; } = new();
 
-        public ICollectionView FilteredTerms { get; }
+        public ICollectionView FilteredTerms { get; } //Представление коллекции для фильтрации и сортировки
 
         public DictionaryViewModel() 
         { 
@@ -35,7 +39,7 @@ namespace TheCityGuidebook.ViewModels
 
         }
 
-        private bool FilterTerms(object obj)
+        private bool FilterTerms(object obj) //Фильтрует термины на основе текста поиска
         {
             if (obj is not Term term)
                 return false;
@@ -51,39 +55,74 @@ namespace TheCityGuidebook.ViewModels
         }
 
         [RelayCommand]
-        private void ShowAddTermForm()
+        private void ShowAddTermForm() //Выводит форму добавления/редактирования термина
         {
+            if (IsAddFormVisible)
+                return;
+
+            _editingTerm = null;
             NewTermName = "";
             NewTermDefinition = "";
+            ValidationMessage = "";
+            IsAddFormVisible = true;
+        }
+
+        [RelayCommand]
+        private void EditTerm(Term term)
+        {
+            if (IsAddFormVisible)
+                return;
+            _editingTerm = term;
+            NewTermName = term.Name;
+            NewTermDefinition = term.Definition;
+            ValidationMessage = "";
             IsAddFormVisible = true;
         }
 
         [RelayCommand]
         private void CancelAddTerm()
         {
+            _editingTerm = null;
             IsAddFormVisible = false;
             ValidationMessage = "";
         }
 
         [RelayCommand]
-        private void SaveNewTerm()
+        private void SaveNewTerm() //Сохраняет новый термин или изменения существующего термина
         {
             var name = NewTermName.Trim();
             var definition = NewTermDefinition.Trim();
+
             if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(definition))
             {
                 ValidationMessage = "Both name and definition are required.";
                 return;
             }
 
-            Terms.Add(new Term
+            if (_editingTerm is not null)
             {
-                Id = Terms.Count == 0 ? 1 : Terms.Max(t => t.Id) + 1,
-                Name = name,
-                Definition = definition
-            });
+                _editingTerm.Name = name;
+                _editingTerm.Definition = definition;
+            }
+            else
+            {
+                Terms.Add(new Term
+                {
+                    Id = Terms.Count == 0 ? 1 : Terms.Max(t => t.Id) + 1,
+                    Name = name,
+                    Definition = definition
+                });
+            }
+
+            _editingTerm = null;
             IsAddFormVisible = false;
             ValidationMessage = "";
+        }
+
+        [RelayCommand]
+        private void DeleteTerm(Term term) //Удаляет термин из коллекции
+        {
+            Terms.Remove(term);
         }
     }
 }
