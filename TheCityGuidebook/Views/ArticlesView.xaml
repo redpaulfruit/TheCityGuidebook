@@ -5,10 +5,15 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:TheCityGuidebook.Views"
              xmlns:models="clr-namespace:TheCityGuidebook.Models"
+             xmlns:viewModels="clr-namespace:TheCityGuidebook.ViewModels"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
              Background="White">
     <UserControl.Resources>
+        <DataTemplate DataType="{x:Type viewModels:ArticleEditorViewModel}">
+            <local:ArticleEditorControl/>
+        </DataTemplate>
+        
         <DataTemplate DataType="{x:Type models:Article}">
             <ScrollViewer>
                 <StackPanel Margin="4,0,0,0">
@@ -36,12 +41,14 @@
                     <ColumnDefinition/>
                     <ColumnDefinition/>
                     <ColumnDefinition/>
+                    <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Button Content="🖉" Grid.Column="0" Height="20" ToolTip="Edit"/>
-                <Button Content="+" Grid.Column="1" Height="20" ToolTip="Add"/>
-                <Button Content="X" Grid.Column="2" Height="20" Command="{Binding DataContext.NavigationCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Home" ToolTip="Close"/>
+                <Button Content="🖉" Grid.Column="0" Height="20" Command="{Binding EditArticleCommand}" ToolTip="Edit"/>
+                <Button Content="+" Grid.Column="1" Height="20" Command="{Binding CreateArticleCommand}" ToolTip="Add"/>
+                <Button Content="Del" Grid.Column="2" Height="20" Command="{Binding DeleteArticleCommand}" ToolTip="Delete"/>
+                <Button Content="X" Grid.Column="3" Height="20" Command="{Binding DataContext.NavigationCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Home" ToolTip="Close"/>
             </Grid>
-            <ListBox ItemsSource="{Binding Articles}" SelectedItem="{Binding SelectedArticle}" Width="150" Background="LightGray" DockPanel.Dock="Bottom">
+            <ListBox ItemsSource="{Binding Articles}" SelectedItem="{Binding SelectedArticle}" IsEnabled="{Binding CanBrowseArticles}" Width="150" Background="LightGray" DockPanel.Dock="Bottom">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <StackPanel>
@@ -52,6 +59,6 @@
                 </ListBox.ItemTemplate>
             </ListBox>
         </DockPanel>
-        <ContentControl Content="{Binding SelectedArticle}" DockPanel.Dock="Left"/>
+        <ContentControl Content="{Binding DisplayedContent}" DockPanel.Dock="Left"/>
     </DockPanel>
 </UserControl>
