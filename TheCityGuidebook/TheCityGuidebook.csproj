@@ -33,4 +33,8 @@
     <Resource Include="Resources\City_Map.png" />
   </ItemGroup>
 
+  <ItemGroup>
+	  <None Update="Data\SeedArticles\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+  </ItemGroup>
+
 </Project>

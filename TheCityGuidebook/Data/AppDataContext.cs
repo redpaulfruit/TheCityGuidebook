@@ -6,7 +6,7 @@ namespace TheCityGuidebook.Data
 {
     public class AppDataContext : DbContext
     {
-        public static string DbPath { get; } = Path.Combine(AppContext.BaseDirectory, "TheCityGuidebook.db");
+        public static string DbPath { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheCityGuidebook", "TheCityGuidebook.db");
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlite($"Data Source={DbPath}");

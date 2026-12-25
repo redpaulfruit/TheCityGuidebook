@@ -1,0 +1,15 @@
+{
+  "DistrictNumber": 8,
+  "Title": "District 8",
+  "CategoryName": "Districts",
+  "Blocks": [
+    {
+      "Caption": "Hongyuan Bioengineering Group",
+      "Text": "H Corp. The Wing overseeing District 8"
+    },
+    {
+      "Caption": "Hongyuan",
+      "Text": "The Gargantuan building containing all of District 8.\nRemnant of the old H Corp."
+    }
+  ]
+}

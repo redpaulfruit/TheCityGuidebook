@@ -1,8 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Windows;
 
 namespace TheCityGuidebook.ViewModels
 {
@@ -33,9 +31,23 @@ namespace TheCityGuidebook.ViewModels
                 "Home" => new HomeViewModel(),
                 "Articles" => _articlesViewModel,
                 "Dictionary" => _dictionaryViewModel,
-                "Map" => new MapViewModel(),
+                "Map" => new MapViewModel(_articlesViewModel.Articles, OpenDistrictArticle),
                 _ => CurrentView
             };
+        }
+
+        private void OpenDistrictArticle(int districtNumber)
+        {
+            var article = _articlesViewModel.Articles.FirstOrDefault(a => a.DistrictNumber == districtNumber);
+
+            if (article is null)
+            {
+                MessageBox.Show($"There is no article for district {districtNumber}.", "Article Not Found", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            _articlesViewModel.SelectedArticle = article;
+            CurrentView = _articlesViewModel;
         }
     }
 }
