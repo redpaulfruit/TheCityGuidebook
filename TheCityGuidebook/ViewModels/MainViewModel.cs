@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System.Windows;
+using TheCityGuidebook.Services;
 
 namespace TheCityGuidebook.ViewModels
 {
@@ -12,8 +12,12 @@ namespace TheCityGuidebook.ViewModels
         private readonly ArticlesViewModel _articlesViewModel;
         private readonly DictionaryViewModel _dictionaryViewModel;
 
-        public MainViewModel()
+        private readonly INotificationService _notificationService;
+
+        public MainViewModel(INotificationService notificationService)
         {
+            _notificationService = notificationService;
+
             _articlesViewModel = new ArticlesViewModel();
             _dictionaryViewModel = new DictionaryViewModel();
 
@@ -42,7 +46,7 @@ namespace TheCityGuidebook.ViewModels
 
             if (article is null)
             {
-                MessageBox.Show($"There is no article for district {districtNumber}.", "Article Not Found", MessageBoxButton.OK, MessageBoxImage.Information);
+                _notificationService.ShowInformation("Article Not Found", $"There is no article for district {districtNumber}.");
                 return;
             }
 
