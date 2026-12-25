@@ -23,6 +23,7 @@ namespace TheCityGuidebook
                 using var db = new AppDataContext();
                 db.Database.Migrate();
                 SeedArticleLoader.Load(db);
+                SeedTermLoader.Load(db);
 
                 var window = new MainWindow();
                 MainWindow = window;

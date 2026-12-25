@@ -12,6 +12,13 @@ namespace TheCityGuidebook.Data
             optionsBuilder.UseSqlite($"Data Source={DbPath}");
         }
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Term>()
+                .HasIndex(term => term.Slug)
+                .IsUnique();
+        }
+
         public DbSet<Term> Terms => Set<Term>();
         public DbSet<Category> Categories => Set<Category>();
         public DbSet<Article> Articles => Set<Article>();

@@ -21,8 +21,13 @@
 
         <Border DockPanel.Dock="Top" Margin="0,8,0,8" Padding="10" BorderBrush="Gray" BorderThickness="1" Visibility="{Binding IsAddFormVisible, Converter={StaticResource BoolToVisibility}}">
             <StackPanel>
+                
                 <TextBlock Text="Term name:"/>
                 <TextBox Text="{Binding NewTermName, UpdateSourceTrigger=PropertyChanged}"/>
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <TextBlock Text="Slug:"/>
+                    <TextBox Text="{Binding NewTermSlug, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsTermSlugReadOnly}" Margin="5,0,0,0" Width="80"/>
+                </StackPanel>
                 <TextBlock Text="Description:"/>
                 <TextBox Text="{Binding NewTermDefinition, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" VerticalScrollBarVisibility="Auto"/>
                 <TextBlock Text="{Binding ValidationMessage}"/>

@@ -14,6 +14,7 @@ namespace TheCityGuidebook.Models
     public partial class Term
     {
         public int Id { get; set; }
+        public string Slug { get; set; } = "";
         [ObservableProperty]
         public partial string Name { get; set; } = "";
         [ObservableProperty]

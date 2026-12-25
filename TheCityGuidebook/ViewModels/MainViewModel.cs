@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using TheCityGuidebook.Services;
+using TheCityGuidebook.Models;
+using TheCityGuidebook.Migrations;
 
 namespace TheCityGuidebook.ViewModels
 {
@@ -38,6 +40,30 @@ namespace TheCityGuidebook.ViewModels
                 "Map" => new MapViewModel(_articlesViewModel.Articles, OpenDistrictArticle),
                 _ => CurrentView
             };
+        }
+
+        [RelayCommand]
+        private void OpenInternalLink(InternalLinkTarget target)
+        {
+            if (target.Kind == InternalLinkKind.District && int.TryParse(target.Value, out var districtNumber))
+            {
+                OpenDistrictArticle(districtNumber);
+                return;
+            }
+
+            if (target.Kind == InternalLinkKind.Term)
+            {
+                var term = _dictionaryViewModel.Terms.FirstOrDefault(item => string.Equals(item.Slug, target.Value, StringComparison.OrdinalIgnoreCase));
+
+                if (term is null)
+                {
+                    _notificationService.ShowInformation("Term Not Found", $"There is no term with Slug '{target.Value}'.");
+                    return;
+                }
+
+                _dictionaryViewModel.SearchText = term.Name;
+                CurrentView = _dictionaryViewModel;
+            }
         }
 
         private void OpenDistrictArticle(int districtNumber)

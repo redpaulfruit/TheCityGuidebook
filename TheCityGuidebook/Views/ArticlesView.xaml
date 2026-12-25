@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:TheCityGuidebook.Views"
              xmlns:models="clr-namespace:TheCityGuidebook.Models"
              xmlns:viewModels="clr-namespace:TheCityGuidebook.ViewModels"
+             xmlns:views="clr-namespace:TheCityGuidebook.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
              Background="White">
@@ -25,7 +26,13 @@
                             <DataTemplate>
                                 <StackPanel Margin="0,0,0,10">
                                     <TextBlock Text="{Binding Caption}" FontSize="16" FontWeight="Bold" Margin="7,0,0,5"/>
-                                    <TextBlock Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" Margin="10,0,0,5"/>
+                                    <views:LinkedTextBlock
+                                                ContentText="{Binding Text}"
+                                                LinkCommand="{Binding DataContext.OpenInternalLinkCommand,
+                                                                      RelativeSource={RelativeSource AncestorType=Window}}"
+                                                FontSize="14"
+                                                TextWrapping="Wrap"
+                                                Margin="10,0,0,5"/>
                                 </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
