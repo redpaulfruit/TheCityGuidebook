@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="TheCityGuidebook.Tests/TheCityGuidebook.Tests.csproj" Id="dc4c2664-9a0c-457a-a145-e516c09ff32f" />
   <Project Path="TheCityGuidebook/TheCityGuidebook.csproj" />
 </Solution>
